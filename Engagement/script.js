@@ -17,6 +17,8 @@
       title: "Are Getting Engaged",
       message:
         "With joyful hearts, we invite you to celebrate the beginning of our forever with love, laughter, and blessings.",
+      messageTelugu:
+        "మనసు నిండిన సంతోషంతో...\nమా జీవితంలో ఒక కొత్త ప్రయాణానికి అడుగు వేస్తున్న వేళ,\nమా నిశ్చితార్థ వేడుకను మీతో కలిసి పంచుకోవాలని ఆశిస్తున్నాము.\n\nమా ఈ ఆనందకరమైన క్షణాల్లో మీరూ భాగం కావాలని,\nసకుటుంబంగా విచ్చేసి మమ్మల్ని మనస్ఫూర్తిగా ఆశీర్వదించాల్సిందిగా కోరుతున్నాము.",
       rsvpNote: "Kindly bless us with your presence",
       postcardLabel: "Engagement Invitation",
       music: {
@@ -304,6 +306,14 @@
     return wrapper;
   }
 
+  const isGroomFirst = document.body.dataset.nameOrder === "groom-first";
+
+  function formatCouplePair(brideName, groomName) {
+    const first = isGroomFirst ? groomName : brideName;
+    const second = isGroomFirst ? brideName : groomName;
+    return first && second ? `${first} & ${second}` : "";
+  }
+
   function renderCoupleNames(brideName, groomName) {
     if (!coupleHeading) return;
     const bride = (brideName || "").trim();
@@ -315,30 +325,43 @@
     if (flyingBrideM) flyingBrideM.textContent = brideChar;
     if (flyingGroomM) flyingGroomM.textContent = groomChar;
 
+    const coupleLabel = formatCouplePair(bride, groom);
     coupleHeading.replaceChildren();
-    coupleHeading.setAttribute("aria-label", bride && groom ? `${bride} & ${groom}` : "Engagement Invitation");
+    coupleHeading.setAttribute("aria-label", coupleLabel || "Engagement Invitation");
     coupleHeading.classList.add("inv-names--paired");
 
     const srText = document.createElement("span");
     srText.className = "visually-hidden";
-    srText.textContent = `${bride} & ${groom}`;
+    srText.textContent = coupleLabel;
 
     const paired = document.createElement("span");
     paired.className = "paired-names";
     paired.setAttribute("aria-hidden", "true");
 
-    const brideLine = document.createElement("span");
-    brideLine.className = "paired-line paired-line--bride";
     const amp = document.createElement("span");
     amp.className = "ampersand";
     amp.textContent = "&";
-    brideLine.append(createNameMarkup(bride, "name-initial--bride"), amp);
 
-    const groomLine = document.createElement("span");
-    groomLine.className = "paired-line paired-line--groom";
-    groomLine.append(createNameMarkup(groom, "name-initial--groom"));
+    const firstMarkup = isGroomFirst
+      ? createNameMarkup(groom, "name-initial--groom")
+      : createNameMarkup(bride, "name-initial--bride");
+    const secondMarkup = isGroomFirst
+      ? createNameMarkup(bride, "name-initial--bride")
+      : createNameMarkup(groom, "name-initial--groom");
 
-    paired.append(brideLine, groomLine);
+    const firstLine = document.createElement("span");
+    firstLine.className = isGroomFirst
+      ? "paired-line paired-line--groom"
+      : "paired-line paired-line--bride";
+    firstLine.append(firstMarkup, amp);
+
+    const secondLine = document.createElement("span");
+    secondLine.className = isGroomFirst
+      ? "paired-line paired-line--bride"
+      : "paired-line paired-line--groom";
+    secondLine.append(secondMarkup);
+
+    paired.append(firstLine, secondLine);
     coupleHeading.append(srText, paired);
   }
 
@@ -352,8 +375,9 @@
 
     renderCoupleNames(data.brideName, data.groomName);
 
-    if (data.brideName && data.groomName) {
-      document.title = `${data.brideName} & ${data.groomName} — Engagement Invitation`;
+    const coupleLabel = formatCouplePair(data.brideName, data.groomName);
+    if (coupleLabel) {
+      document.title = `${coupleLabel} — Engagement Invitation`;
     } else {
       document.title = "Engagement Invitation";
     }
@@ -455,10 +479,8 @@
       endUtc = formatUtcCompact(new Date(endMs));
     }
 
-    const summary =
-      data.brideName && data.groomName
-        ? `${data.brideName} & ${data.groomName} — Engagement`
-        : "Engagement Ceremony";
+    const coupleLabel = formatCouplePair(data.brideName, data.groomName);
+    const summary = coupleLabel ? `${coupleLabel} — Engagement` : "Engagement Ceremony";
     const locationParts = [data.venueName, data.venueAddress].filter(Boolean);
     const location = locationParts.join(", ");
     const mapUrl = (data.mapUrl || "").trim();

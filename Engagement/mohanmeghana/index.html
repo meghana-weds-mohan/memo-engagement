@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="../" />
+  <title>Mohan Sai Srinvas Tadiparthi &amp; Meghana Suthraye — Engagement Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+SC:wght@400;600;700&family=Noto+Serif+Telugu:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body class="no-text-shadow" data-name-order="groom-first">
+  <!-- Dynamic Photo Backgrounds (Split Single Pics -> Couple Pic) -->
+  <div id="bgBackdrop" class="bg-backdrop" aria-hidden="true">
+    <div id="bgSplitLayer" class="bg-split-layer">
+      <div class="bg-single-panel bg-single-bride">
+        <img id="brideBgImg" src="images/bride.jpg" alt="" />
+      </div>
+      <div class="bg-single-panel bg-single-groom">
+        <img id="groomBgImg" src="images/groom.jpg" alt="" />
+      </div>
+    </div>
+
+    <div id="bgCoupleLayer" class="bg-couple-layer">
+      <img id="coupleBgImg" src="images/couple.jpg" alt="" />
+    </div>
+
+    <!-- Subtle Pastel Petals -->
+    <div id="petalLayer" class="petal-layer"></div>
+  </div>
+
+  <main class="stage">
+    <!-- Floating Background Music Toggle -->
+    <button
+      type="button"
+      id="musicToggleBtn"
+      class="music-toggle-btn is-paused"
+      aria-label="Toggle background music"
+      aria-pressed="false"
+    >
+      <span class="music-eq" aria-hidden="true">
+        <span class="music-eq-bar"></span>
+        <span class="music-eq-bar"></span>
+        <span class="music-eq-bar"></span>
+      </span>
+      <span id="musicToggleLabel">Music Off</span>
+    </button>
+
+    <!-- STAGE 1: Initial Postcard with Two Rings on Opposite Corners -->
+    <section id="postcardStage" class="postcard-stage" aria-label="Engagement Postcard" aria-hidden="false">
+      <div
+        id="postcardWrapper"
+        class="postcard-wrapper"
+        tabindex="0"
+        aria-label="Scratch the foil on the postcard, or press Enter, to reveal the secret initials and open the engagement invitation"
+      >
+        <!-- Simple Postcard Symbol -->
+        <div class="postcard-card">
+          <div class="postcard-inner">
+            <div class="scratch-zone">
+              <div class="scratch-secret" aria-hidden="true">
+                <div class="secret-halo"></div>
+                <div class="secret-monogram-pair">
+                  <span id="scratchGroomM" class="secret-letter">M</span>
+                  <span id="scratchHeart" class="secret-heart">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                  </span>
+                  <span id="scratchBrideM" class="secret-letter">M</span>
+                </div>
+                <span class="secret-caption">Our Forever Begins</span>
+              </div>
+              <canvas
+                id="scratchCanvas"
+                class="scratch-canvas"
+                aria-label="Scratch off the rose-gold foil to reveal the secret initial"
+              ></canvas>
+            </div>
+
+            <div class="postcard-hint">
+              <span id="postcardHintText">Scratch to reveal the secret</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glow burst when rings meet -->
+        <div class="union-glow" aria-hidden="true"></div>
+
+        <!-- Ring 1: Top-Left Corner (Bride Side) -->
+        <div class="ring ring--left" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldLeft" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F2D9A6" />
+                <stop offset="50%" stop-color="#C69449" />
+                <stop offset="100%" stop-color="#E7C688" />
+              </linearGradient>
+            </defs>
+            <polygon points="40,8 48,17 40,24 32,17" fill="#FFFDF9" stroke="#B88740" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="40" cy="45" r="21" stroke="url(#goldLeft)" stroke-width="5.5" />
+          </svg>
+        </div>
+
+        <!-- Ring 2: Bottom-Right Opposite Corner (Groom Side) -->
+        <div class="ring ring--right" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldRight" x1="68" y1="12" x2="12" y2="68" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EED3A0" />
+                <stop offset="50%" stop-color="#B2803A" />
+                <stop offset="100%" stop-color="#F3DCB1" />
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="45" r="21" stroke="url(#goldRight)" stroke-width="5.5" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Single-Page Engagement Invitation -->
+    <section id="invitationStage" class="invitation-stage" aria-label="Engagement Invitation Details" aria-hidden="true">
+      <article class="invitation-card">
+        <!-- Interlocked Rings Emblem at Top -->
+        <div id="unitedRingsEmblem" class="united-rings-emblem reveal-item" aria-hidden="true">
+          <svg viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="44,4 50,11 44,16 38,11" fill="#FFFDF9" stroke="#B88740" stroke-width="1.5" stroke-linejoin="round" />
+            <circle cx="44" cy="39" r="21" stroke="#C69449" stroke-width="4.5" />
+            <circle cx="76" cy="39" r="21" stroke="#B2803A" stroke-width="4.5" />
+          </svg>
+        </div>
+
+        <p class="inv-subtitle reveal-item" data-field="subtitle">Together with their families</p>
+
+        <h1 id="coupleHeading" class="inv-names inv-names--paired reveal-item" aria-label="Mohan Sai Srinvas Tadiparthi &amp; Meghana Suthraye">
+          <span class="visually-hidden">Mohan Sai Srinvas Tadiparthi &amp; Meghana Suthraye</span>
+          <span class="paired-names" aria-hidden="true">
+            <span class="paired-line paired-line--groom">
+              <span class="couple-name">
+                <span class="name-initial name-initial--groom">M</span><span class="name-rest">ohan Sai Srinvas Tadiparthi</span>
+              </span>
+              <span class="ampersand">&amp;</span>
+            </span>
+            <span class="paired-line paired-line--bride">
+              <span class="couple-name">
+                <span class="name-initial name-initial--bride">M</span><span class="name-rest">eghana Suthraye</span>
+              </span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="inv-title reveal-item" data-field="title">Are Getting Engaged</p>
+
+        <div class="countdown-wrap reveal-item">
+          <div id="countdownGrid" class="countdown-grid" role="group" aria-label="Countdown to the engagement">
+            <div class="countdown-unit">
+              <span id="cdDays" class="countdown-value">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-unit">
+              <span id="cdHours" class="countdown-value">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-unit">
+              <span id="cdMinutes" class="countdown-value">00</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-unit">
+              <span id="cdSeconds" class="countdown-value">00</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+          <span id="countdownBadge" class="countdown-badge" hidden></span>
+        </div>
+
+        <div class="inv-divider reveal-item" aria-hidden="true">
+          <span></span>
+          <i class="dot"></i>
+          <span></span>
+        </div>
+
+        <p class="inv-message inv-message--english reveal-item" data-field="message">
+          With joyful hearts, we invite you to celebrate the beginning of our forever with love, laughter, and blessings.
+        </p>
+        <p class="inv-message inv-message--telugu reveal-item" lang="te" data-field="messageTelugu">మనసు నిండిన సంతోషంతో...
+మా జీవితంలో ఒక కొత్త ప్రయాణానికి అడుగు వేస్తున్న వేళ,
+మా నిశ్చితార్థ వేడుకను మీతో కలిసి పంచుకోవాలని ఆశిస్తున్నాము.
+
+మా ఈ ఆనందకరమైన క్షణాల్లో మీరూ భాగం కావాలని,
+సకుటుంబంగా విచ్చేసి మమ్మల్ని మనస్ఫూర్తిగా ఆశీర్వదించాల్సిందిగా కోరుతున్నాము.</p>
+
+        <!-- Editable Date & Venue Details Grid -->
+        <div class="details-grid reveal-item">
+          <div class="detail-box detail-date">
+            <span class="detail-corner-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </span>
+            <span class="detail-label">When</span>
+            <p class="detail-primary" data-field="date">Saturday, 2nd January 2027</p>
+            <p class="detail-secondary" data-field="time">11:30 AM Onwards</p>
+            <div id="calendarAction" class="calendar-action">
+              <button
+                type="button"
+                id="calendarBtn"
+                class="calendar-btn"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="calendarMenu"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>Add to Calendar</span>
+                <svg class="calendar-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div id="calendarMenu" class="calendar-menu" role="menu" aria-labelledby="calendarBtn" hidden>
+                <a
+                  id="googleCalLink"
+                  class="calendar-menu-item"
+                  role="menuitem"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google Calendar
+                </a>
+                <button type="button" id="downloadIcsBtn" class="calendar-menu-item" role="menuitem">
+                  Apple / Outlook (.ics)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-box detail-venue">
+            <span class="detail-corner-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <span class="detail-label">Where</span>
+            <p class="detail-primary" data-field="venueName">KGF Banquets</p>
+            <p class="detail-secondary" data-field="venueAddress">Bachupally, Hyderabad</p>
+            <a
+              id="mapLink"
+              class="map-link"
+              href="https://maps.app.goo.gl/3nd58kuFUKPZwA8P6"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <p id="rsvpNote" class="inv-rsvp reveal-item" data-field="rsvpNote"></p>
+
+        <div class="inv-actions reveal-item">
+          <button type="button" id="replayBtn" class="replay-btn">
+            Replay Postcard
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <span id="flyingGroomM" class="flying-m" aria-hidden="true" hidden>M</span>
+  <span id="flyingBrideM" class="flying-m" aria-hidden="true" hidden>M</span>
+  <div id="flyingRings" class="flying-rings" aria-hidden="true" hidden>
+    <svg viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="44,4 50,11 44,16 38,11" fill="#FFFDF9" stroke="#B88740" stroke-width="1.5" stroke-linejoin="round" />
+      <circle cx="44" cy="39" r="21" stroke="#C69449" stroke-width="4.5" />
+      <circle cx="76" cy="39" r="21" stroke="#B2803A" stroke-width="4.5" />
+    </svg>
+  </div>
+
+  <audio id="bgMusicAudio" preload="auto" loop playsinline webkit-playsinline hidden></audio>
+
+  <script src="config.js"></script>
+  <script src="script.js?v=5"></script>
+</body>
+</html>

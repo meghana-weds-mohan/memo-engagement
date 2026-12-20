@@ -31,6 +31,8 @@ window.INVITATION_CONFIG = {
   title: "Are Getting Engaged",
   message:
     "With joyful hearts, we invite you to celebrate the beginning of our forever with love, laughter, and blessings.",
+  messageTelugu:
+    "మనసు నిండిన సంతోషంతో...\nమా జీవితంలో ఒక కొత్త ప్రయాణానికి అడుగు వేస్తున్న వేళ,\nమా నిశ్చితార్థ వేడుకను మీతో కలిసి పంచుకోవాలని ఆశిస్తున్నాము.\n\nమా ఈ ఆనందకరమైన క్షణాల్లో మీరూ భాగం కావాలని,\nసకుటుంబంగా విచ్చేసి మమ్మల్ని మనస్ఫూర్తిగా ఆశీర్వదించాల్సిందిగా కోరుతున్నాము.",
 
   // Optional Footer / RSVP Note (leave "" to hide)
   rsvpNote: "Kindly bless us with your presence",
