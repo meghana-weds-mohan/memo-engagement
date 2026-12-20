@@ -8,7 +8,7 @@
 window.INVITATION_CONFIG = {
   // Couple Names
   brideName: "Meghana Suthraye",
-  groomName: "Mohan Tadiparthi",
+  groomName: "Mohan Sai Srinivas Tadiparthi",
 
   // Engagement Date, Countdown Target (YYYY-MM-DD), & Time
   date: "Saturday, 2nd January 2027",

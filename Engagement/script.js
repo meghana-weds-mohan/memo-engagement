@@ -2,7 +2,7 @@
   const baseConfig = Object.assign(
     {
       brideName: "Meghana Suthraye",
-      groomName: "Mohan Tadiparthi",
+      groomName: "Mohan Sai Srinivas Tadiparthi",
       date: "Saturday, 2nd January 2027",
       countdownDate: "2027-01-02",
       time: "11:30 AM Onwards",

@@ -957,7 +957,7 @@
         </div>
         <div class="field">
           <label for="groomInput">Groom Name</label>
-          <input id="groomInput" type="text" value="Mohan Tadiparthi" />
+          <input id="groomInput" type="text" value="Mohan Sai Srinivas Tadiparthi" />
         </div>
         <div class="field field--wide">
           <span class="field-label">Apply Font To</span>
@@ -1403,7 +1403,7 @@
 
     const state = {
       bride: "Meghana Suthraye",
-      groom: "Mohan Tadiparthi",
+      groom: "Mohan Sai Srinivas Tadiparthi",
       activeFontId: "cinzel-decorative",
       livePreview: true,
       liveStage: "invitation", // "invitation" | "scratch-revealed" | "scratch-covered"
@@ -1514,7 +1514,7 @@
       }
 
       const bride = splitName(state.bride, "Meghana Suthraye");
-      const groom = splitName(state.groom, "Mohan Tadiparthi");
+      const groom = splitName(state.groom, "Mohan Sai Srinivas Tadiparthi");
       const mColorClass = inkClass(true);
 
       compareGrid.innerHTML = pinnedFonts
@@ -1550,7 +1550,7 @@
 
     function renderCards() {
       const bride = splitName(state.bride, "Meghana Suthraye");
-      const groom = splitName(state.groom, "Mohan Tadiparthi");
+      const groom = splitName(state.groom, "Mohan Sai Srinivas Tadiparthi");
       const mColorClass = inkClass(true);
 
       const visible = FONTS.filter(
@@ -1755,9 +1755,9 @@
 
     function buildAgentPrompt(font) {
       const bride = splitName(state.bride, "Meghana Suthraye");
-      const groom = splitName(state.groom, "Mohan Tadiparthi");
+      const groom = splitName(state.groom, "Mohan Sai Srinivas Tadiparthi");
       const brideFull = (state.bride || "").trim() || "Meghana Suthraye";
-      const groomFull = (state.groom || "").trim() || "Mohan Tadiparthi";
+      const groomFull = (state.groom || "").trim() || "Mohan Sai Srinivas Tadiparthi";
       const w = closestWeight(font.weights, state.weight);
 
       const fontScopeLabel =
@@ -1997,7 +1997,7 @@
 
       // Sync edited bride/groom names into the iframe DOM
       const bride = splitName(state.bride, "Meghana Suthraye");
-      const groom = splitName(state.groom, "Mohan Tadiparthi");
+      const groom = splitName(state.groom, "Mohan Sai Srinivas Tadiparthi");
       const sBride = doc.getElementById("scratchBrideM");
       const sGroom = doc.getElementById("scratchGroomM");
       const fBride = doc.getElementById("flyingBrideM");
