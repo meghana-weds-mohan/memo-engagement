@@ -757,21 +757,6 @@ body[data-name-order="groom-first"] .paired-line--bride {
   line-height: 1.08;
 }
 
-body[data-name-order="groom-first"] .inv-message--english {
-  margin-bottom: 10px;
-}
-
-.inv-message.inv-message--telugu {
-  margin: 0 auto 24px;
-  max-width: 100%;
-  font-family: "Noto Serif Telugu", var(--font-sans);
-  font-size: 0.88rem;
-  font-weight: 500;
-  line-height: 1.6;
-  white-space: pre-line;
-  color: var(--ink-secondary);
-}
-
 .paired-names {
   display: flex;
   flex-direction: column;
